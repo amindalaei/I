@@ -1,0 +1,55 @@
+
+name: MK1 AI Runtime Logger v2 Build
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build Windows x64 Release
+    runs-on: windows-2022
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Build MK1 Runtime Logger
+        shell: pwsh
+        run: |
+          msbuild .\MK1AI_RuntimeLogger.vcxproj `
+            /m `
+            /t:Rebuild `
+            /p:Configuration=Release `
+            /p:Platform=x64 `
+            /p:WindowsTargetPlatformVersion=10.0 `
+            /verbosity:minimal
+
+      - name: Verify Build Output
+        shell: pwsh
+        run: |
+          $file = "x64/Release/MK1AI_RuntimeLogger_v2.ehp"
+
+          if (!(Test-Path $file)) {
+            Write-Error "Build output not found: $file"
+            exit 1
+          }
+
+          Get-Item $file | Format-List Name, Length, FullName
+
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MK1AI_RuntimeLogger_v2
+          path: x64/Release/MK1AI_RuntimeLogger_v2.ehp
+          if-no-files-found: error
+          retention-days: 30
