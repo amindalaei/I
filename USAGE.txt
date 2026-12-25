@@ -1,0 +1,6 @@
+Build: Visual Studio 2022 / MSVC v143 / x64 / Release
+Output: x64\Release\MK1AI_RuntimeLogger_v2.ehp
+Install: put the built EHP beside MK1Hook.asi; remove/disable v1 EHP first.
+Log: MK1AI_RuntimeLog_v2.txt beside the game executable.
+Analyze: python analyze_log.py MK1AI_RuntimeLog_v2.txt
+Read README_FA.md before installation. Source-only; not compiled/tested in-game here.
